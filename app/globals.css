@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #06040f;
+  --foreground: #f4f3ff;
+  --card: rgba(22, 16, 49, 0.56);
+  --card-border: rgba(255, 255, 255, 0.18);
+  --accent-pink: #ff4ad8;
+  --accent-violet: #8747ff;
+  --accent-blue: #1bb1ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-space-grotesk);
+  --font-display: var(--font-syne);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
+  background-image:
+    radial-gradient(circle at 10% -15%, rgba(255, 74, 216, 0.3), transparent 40%),
+    radial-gradient(circle at 85% 5%, rgba(27, 177, 255, 0.28), transparent 37%),
+    radial-gradient(circle at 50% 115%, rgba(135, 71, 255, 0.32), transparent 44%);
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
 }
